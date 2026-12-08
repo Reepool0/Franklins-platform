@@ -31,7 +31,22 @@ public class playerController : MonoBehaviour
     }
     void OnMove(InputValue value)
     {
+     SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+
+    
+
       movementX = value.Get<Vector2>().x;
 
+    sr.flipX = movementX < 0;
+
+    if(movementX < 0)
+        {
+                sr.flipX = true;
+            
+        }
+        else
+        {
+            sr.flipX = false;
+        }
     }
 }
